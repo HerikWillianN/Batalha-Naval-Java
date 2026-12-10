@@ -1,14 +1,20 @@
-# ⚓ Batalha Naval
+# Batalha Naval
 
-Um jogo de Batalha Naval desenvolvido em Java, utilizando interface gráfica com Swing.
+Projeto desenvolvido como trabalho acadêmico da disciplina de **Programação Orientada a Objetos (POO)**, ministrada pelo professor **Leonardo**.
 
-O projeto oferece dois modos de jogo:
-- **Jogador vs Bot:** enfrente o computador.
-- **Dois jogadores:** jogue com outra pessoa no mesmo computador.
+O objetivo do trabalho é desenvolver uma versão do jogo Batalha Naval utilizando a linguagem Java, aplicando na prática os conceitos estudados durante a disciplina, como classes, objetos, atributos, métodos, encapsulamento e herança.
 
-## 🚢 Frota de embarcações
+O jogo conta com uma interface gráfica desenvolvida com Java Swing e permite partidas contra o computador ou entre dois jogadores.
 
-O jogo utiliza quatro tipos de embarcações:
+## Sobre o jogo
+
+O Batalha Naval é um jogo de estratégia em que os participantes precisam localizar e acertar as embarcações posicionadas no tabuleiro adversário.
+
+As posições dos navios são distribuídas aleatoriamente no início de cada partida. O jogador realiza disparos escolhendo as coordenadas do tabuleiro, tentando acertar todas as partes da frota adversária.
+
+### Embarcações utilizadas
+
+A frota segue o modelo proposto no projeto de referência, com quatro tipos de embarcações:
 
 | Embarcação | Tamanho |
 |---|---:|
@@ -17,98 +23,65 @@ O jogo utiliza quatro tipos de embarcações:
 | Contratorpedeiro | 3 espaços |
 | Submarino | 2 espaços |
 
-Os navios são posicionados aleatoriamente no tabuleiro.
+### Modos de jogo
 
-## 💻 Requisitos
+- **Jogador contra Bot:** o jogador enfrenta o computador, que realiza disparos automaticamente.
+- **Dois jogadores:** duas pessoas jogam no mesmo computador, alternando suas jogadas.
 
-Para executar o jogo, você precisa de:
+## Tecnologias utilizadas
 
-- Computador com Windows, Linux ou macOS.
-- Java JDK 8 ou superior instalado.
-- Terminal ou prompt de comando.
-- Ambiente gráfico para abrir a interface Swing.
+- Java
+- Java Swing para a interface gráfica
+- Programação Orientada a Objetos
 
-## 📥 Como baixar o jogo
+## Como executar
 
-1. Acesse o repositório deste projeto no GitHub.
-2. Clique no botão **Code**.
+Para jogar, é necessário ter o **Java JDK** instalado no computador.
+
+### 1. Baixar o projeto
+
+1. Acesse o repositório no GitHub.
+2. Clique em **Code**.
 3. Selecione **Download ZIP**.
-4. Extraia o arquivo ZIP em uma pasta do computador.
-5. Abra a pasta extraída.
+4. Extraia os arquivos baixados.
 
-## ☕ Como instalar o Java
+### 2. Verificar a instalação do Java
 
-Caso ainda não tenha Java instalado:
-
-1. Acesse https://www.oracle.com/java/technologies/downloads/
-2. Baixe e instale o JDK compatível com seu sistema operacional.
-3. Abra o terminal e execute:
+Abra o terminal e execute:
 
 ```bash
 java -version
 ```
 
-Depois, verifique o compilador:
+Também é necessário verificar se o compilador está instalado:
 
 ```bash
 javac -version
 ```
 
-Se os dois comandos apresentarem suas respectivas versões, o Java está pronto para uso.
+### 3. Executar o jogo
 
-## ▶️ Como executar o jogo
-
-Após baixar e extrair o projeto:
-
-**1. Abra o terminal dentro da pasta principal do projeto.**
-
-**2. Entre na pasta Jogo:**
+Abra o terminal dentro da pasta do projeto e entre na pasta `Jogo`:
 
 ```bash
 cd Jogo
 ```
 
-**3. Compile os arquivos Java:**
+Compile os arquivos:
 
 ```bash
 javac *.java
 ```
 
-**4. Execute o jogo:**
+Depois, inicie o jogo:
 
 ```bash
 java Main
 ```
 
-Pronto! A tela inicial será aberta e você poderá escolher o modo de jogo.
+A interface gráfica será aberta e será possível escolher o modo de jogo.
 
-## 🎮 Como jogar
-
-### Jogador contra Bot
-
-- Escolha a opção Jogar contra Bot.
-- Clique nas casas do tabuleiro para realizar disparos.
-- Vermelho representa um acerto.
-- Azul representa água.
-- O Bot realiza seus próprios disparos automaticamente.
-- Vence quem acertar todas as partes dos navios adversários.
-
-### Dois jogadores
-
-- Escolha a opção Dois jogadores.
-- Os participantes utilizam o mesmo computador.
-- Os jogadores alternam os turnos.
-- Cada jogador tenta localizar e acertar as embarcações adversárias.
-
-## 🛠️ Tecnologias utilizadas
-
-- Java
-- Java Swing
-- Programação Orientada a Objetos (POO)
-- Matrizes e estruturas de dados
-- Herança e encapsulamento
-
-## 📂 Estrutura do projeto
+## Estrutura do projeto
 
 ```text
 Batalha-Naval-JAVA/
@@ -133,12 +106,15 @@ Batalha-Naval-JAVA/
 └── README.md
 ```
 
-## 👨‍💻 Desenvolvedor
+## Integrantes
 
-**Luiz Eduardo**
+- Luiz Eduardo
+- Luis Henrique
+- Herik Willian
 
-Projeto desenvolvido para fins acadêmicos e de aprendizagem em programação Java.
+**Disciplina:** Programação Orientada a Objetos (POO)  
+**Professor:** Leonardo
 
 ---
 
-**Divirta-se e boa batalha! ⚓**
+Trabalho acadêmico desenvolvido para colocar em prática os conceitos de Programação Orientada a Objetos por meio da construção de um jogo em Java.
