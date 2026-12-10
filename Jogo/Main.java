@@ -1,133 +1,186 @@
+/****************************
+ Main.java
+ Classe Principal do jogo Batalha Naval.
+ @author: Luiz Eduardo
+ ****************************/
+
+import javax.swing.SwingUtilities;
 import java.util.Random;
-import java.util.Scanner;
 
 public class Main {
-    private static final int TAMANHO = 10;
-    private static final char AGUA = '~';
-    private static final char NAVIO = 'N';
-    private static final char ACERTO = 'X';
-    private static final char ERRO = 'o';
+
+    public static final int TAMANHO_PORTA_AVIAO = 5;
+    public static final int TAMANHO_NAVIO_TANQUE = 4;
+    public static final int TAMANHO_CONTRATORPEDEIRO = 3;
+    public static final int TAMANHO_SUBMARINO = 2;
+
+    public static final int HORIZONTAL = 0;
+    public static final int VERTICAL = 1;
+
+    public static final int NLINHAS_TABULEIRO = 10;
+    public static final int NCOLUNAS_TABULEIRO = 10;
+
+    public static Jogador jogador1;
+    public static Jogador jogador2;
 
     public static void main(String[] args) {
-        Scanner teclado = new Scanner(System.in);
-        Random sorteio = new Random();
-        char[][] tabuleiro = new char[TAMANHO][TAMANHO];
 
-        for (int linha = 0; linha < TAMANHO; linha++) {
-            for (int coluna = 0; coluna < TAMANHO; coluna++) {
-                tabuleiro[linha][coluna] = AGUA;
-            }
-        }
-
-        colocarNavios(tabuleiro, sorteio);
-        int acertos = 0;
-        int totalNavios = contarNavios(tabuleiro);
-
-        System.out.println("=== Batalha Naval ===");
-        while (acertos < totalNavios) {
-            mostrarTabuleiro(tabuleiro);
-
-            int linha = lerCoordenada(teclado, "Linha (1-10): ");
-            int coluna = lerCoordenada(teclado, "Coluna (1-10): ");
-            linha--;
-            coluna--;
-
-            if (tabuleiro[linha][coluna] == ACERTO || tabuleiro[linha][coluna] == ERRO) {
-                System.out.println("Você já tentou essa posição.");
-            } else if (tabuleiro[linha][coluna] == NAVIO) {
-                tabuleiro[linha][coluna] = ACERTO;
-                acertos++;
-                System.out.println("Acertou!");
-            } else {
-                tabuleiro[linha][coluna] = ERRO;
-                System.out.println("Água!");
-            }
-        }
-
-        mostrarTabuleiro(tabuleiro);
-        System.out.println("Parabéns! Você afundou todos os navios!");
-        teclado.close();
+        SwingUtilities.invokeLater(() -> {
+            new InterfaceGrafica();
+        });
     }
 
-    private static void colocarNavios(char[][] tabuleiro, Random sorteio) {
-        int[] tamanhos = {4, 3, 3, 2, 2};
+    public static void inicializaJogo() {
 
-        for (int tamanho : tamanhos) {
-            boolean colocado = false;
-            while (!colocado) {
-                boolean horizontal = sorteio.nextBoolean();
-                int linha = sorteio.nextInt(TAMANHO);
-                int coluna = sorteio.nextInt(TAMANHO);
+        jogador1 = new Jogador("Jogador 1");
+        jogador2 = new Jogador("Jogador 2");
 
-                if (podeColocar(tabuleiro, linha, coluna, tamanho, horizontal)) {
-                    for (int i = 0; i < tamanho; i++) {
-                        if (horizontal) {
-                            tabuleiro[linha][coluna + i] = NAVIO;
-                        } else {
-                            tabuleiro[linha + i][coluna] = NAVIO;
-                        }
-                    }
-                    colocado = true;
-                }
+        distribuirFrota(jogador1.getTabuleiro());
+        distribuirFrota(jogador2.getTabuleiro());
+    }
+
+    public static void distribuirFrota(Tabuleiro tabuleiro) {
+
+        colocaNavioTabuleiro(
+                new Contratorpedeiro(TAMANHO_CONTRATORPEDEIRO, 'C'),
+                tabuleiro
+        );
+
+        colocaNavioTabuleiro(
+                new PortaAviao(TAMANHO_PORTA_AVIAO, 'A'),
+                tabuleiro
+        );
+
+        colocaNavioTabuleiro(
+                new NavioTanque(TAMANHO_NAVIO_TANQUE, 'T'),
+                tabuleiro
+        );
+
+        colocaNavioTabuleiro(
+                new Submarino(TAMANHO_SUBMARINO, 'S'),
+                tabuleiro
+        );
+    }
+
+    public static void colocaNavioTabuleiro(
+            Navio navio, Tabuleiro tabuleiro) {
+
+        Random random = new Random();
+
+        int tentativas = 0;
+        int limite = 1000;
+
+        int linha;
+        int coluna;
+        int orientacao;
+
+        do {
+
+            if (tentativas++ >= limite) {
+                throw new IllegalStateException(
+                        "Não foi possível posicionar o navio."
+                );
+            }
+
+            int posicao = random.nextInt(
+                    NLINHAS_TABULEIRO * NCOLUNAS_TABULEIRO
+            );
+
+            linha = posicao / NCOLUNAS_TABULEIRO;
+            coluna = posicao % NCOLUNAS_TABULEIRO;
+
+            orientacao = random.nextInt(2);
+
+        } while (!posicaoOkNavio(
+                linha,
+                coluna,
+                orientacao,
+                navio.getTamanho(),
+                tabuleiro.getMatriz()
+        ));
+
+        incluiNavioTabuleiro(
+                linha,
+                coluna,
+                orientacao,
+                navio,
+                tabuleiro.getMatriz()
+        );
+
+        tabuleiro.adicionarNavio(navio.getTamanho());
+    }
+
+    public static void incluiNavioTabuleiro(
+            int linha,
+            int coluna,
+            int orientacao,
+            Navio navio,
+            Compartimento[][] matriz) {
+
+        if (orientacao == HORIZONTAL) {
+
+            for (int j = coluna;
+                 j < coluna + navio.getTamanho(); j++) {
+
+                Compartimento compartimento =
+                        new Compartimento(navio, j - coluna);
+
+                matriz[linha][j] = compartimento;
+
+                navio.setParte(j - coluna, compartimento);
+            }
+
+        } else {
+
+            for (int i = linha;
+                 i < linha + navio.getTamanho(); i++) {
+
+                Compartimento compartimento =
+                        new Compartimento(navio, i - linha);
+
+                matriz[i][coluna] = compartimento;
+
+                navio.setParte(i - linha, compartimento);
             }
         }
     }
 
-    private static boolean podeColocar(char[][] tabuleiro, int linha, int coluna,
-                                       int tamanho, boolean horizontal) {
-        for (int i = 0; i < tamanho; i++) {
-            int linhaAtual = horizontal ? linha : linha + i;
-            int colunaAtual = horizontal ? coluna + i : coluna;
+    public static boolean posicaoOkNavio(
+            int linha,
+            int coluna,
+            int orientacao,
+            int tamanhoNavio,
+            Compartimento[][] matriz) {
 
-            if (linhaAtual >= TAMANHO || colunaAtual >= TAMANHO
-                    || tabuleiro[linhaAtual][colunaAtual] != AGUA) {
+        if (orientacao == HORIZONTAL) {
+
+            if (coluna + tamanhoNavio > matriz[0].length) {
                 return false;
             }
+
+            for (int j = coluna;
+                 j < coluna + tamanhoNavio; j++) {
+
+                if (matriz[linha][j] != null) {
+                    return false;
+                }
+            }
+
+        } else {
+
+            if (linha + tamanhoNavio > matriz.length) {
+                return false;
+            }
+
+            for (int i = linha;
+                 i < linha + tamanhoNavio; i++) {
+
+                if (matriz[i][coluna] != null) {
+                    return false;
+                }
+            }
         }
+
         return true;
-    }
-
-    private static int contarNavios(char[][] tabuleiro) {
-        int total = 0;
-        for (char[] linha : tabuleiro) {
-            for (char casa : linha) {
-                if (casa == NAVIO) {
-                    total++;
-                }
-            }
-        }
-        return total;
-    }
-
-    private static int lerCoordenada(Scanner teclado, String mensagem) {
-        while (true) {
-            System.out.print(mensagem);
-            if (teclado.hasNextInt()) {
-                int valor = teclado.nextInt();
-                if (valor >= 1 && valor <= TAMANHO) {
-                    return valor;
-                }
-            } else {
-                teclado.next();
-            }
-            System.out.println("Digite um número entre 1 e 10.");
-        }
-    }
-
-    private static void mostrarTabuleiro(char[][] tabuleiro) {
-        System.out.print("   ");
-        for (int coluna = 1; coluna <= TAMANHO; coluna++) {
-            System.out.printf("%2d", coluna);
-        }
-        System.out.println();
-
-        for (int linha = 0; linha < TAMANHO; linha++) {
-            System.out.printf("%2d ", linha + 1);
-            for (int coluna = 0; coluna < TAMANHO; coluna++) {
-                char casa = tabuleiro[linha][coluna];
-                System.out.print(casa == NAVIO ? " ~" : " " + casa);
-            }
-            System.out.println();
-        }
     }
 }
