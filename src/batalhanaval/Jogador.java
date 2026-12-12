@@ -1,24 +1,24 @@
+package batalhanaval;
+
 /****************************
  Jogador.java
- Descrição: Classe que representa um jogador do jogo.
- @author: Luiz Eduardo
+ Descrição: Classe que representa um jogador do jogo, com seu tabuleiro,
+ seus pontos (acertos no adversário) e quantas jogadas já fez.
+ @author: Luiz Eduardo, Luis Henrique e Herik Willian
+ Baseado no projeto inicial do professor Leonardo Silva.
  ****************************/
-
 public class Jogador {
 
     private String nickname;
     private int score;
+    private int jogadas;
     private Tabuleiro tabuleiro;
 
     public Jogador(String nickname) {
-
         this.nickname = nickname;
         this.score = 0;
-
-        this.tabuleiro = new Tabuleiro(
-                Main.NLINHAS_TABULEIRO,
-                Main.NCOLUNAS_TABULEIRO
-        );
+        this.jogadas = 0;
+        this.tabuleiro = new Tabuleiro(Main.NLINHAS_TABULEIRO, Main.NCOLUNAS_TABULEIRO);
     }
 
     public String getNickname() {
@@ -29,6 +29,10 @@ public class Jogador {
         return this.score;
     }
 
+    public int getJogadas() {
+        return this.jogadas;
+    }
+
     public Tabuleiro getTabuleiro() {
         return this.tabuleiro;
     }
@@ -37,7 +41,7 @@ public class Jogador {
         this.score++;
     }
 
-    public void zerarPontuacao() {
-        this.score = 0;
+    public void registrarJogada() {
+        this.jogadas++;
     }
 }

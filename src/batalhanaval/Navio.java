@@ -1,17 +1,24 @@
+package batalhanaval;
 
 /****************************
  Navio.java
  Descrição: Classe com as características dos navios usados no jogo.
- @author: Luiz Eduardo
- ****************************/
+ @author: Luiz Eduardo, Luis Henrique e Herik Willian
+ Baseado no projeto inicial do professor Leonardo Silva.
 
+ Atributos:
+ - nome: nome do navio
+ - tamanho: tamanho do navio em número de compartimentos
+ - simbolo: caractere que representa o navio
+ - partes: vetor de compartimentos que formam o navio
+ - acertos: quantos compartimentos do navio já foram atingidos
+ ****************************/
 public class Navio {
 
     private String nome;
     private int tamanho;
     private char simbolo;
     private Compartimento[] partes;
-
     private int acertos;
 
     public Navio(String nome, int tamanho) {
@@ -50,10 +57,6 @@ public class Navio {
         return this.simbolo;
     }
 
-    public Compartimento[] getPartes() {
-        return this.partes;
-    }
-
     public void setParte(int id, Compartimento compartimento) {
         if (partes != null && id >= 0 && id < tamanho) {
             partes[id] = compartimento;
@@ -67,7 +70,7 @@ public class Navio {
     }
 
     public int getAcertos() {
-        return acertos;
+        return this.acertos;
     }
 
     public boolean estaAfundado() {

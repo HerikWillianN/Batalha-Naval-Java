@@ -1,120 +1,106 @@
-# Batalha Naval
+# Batalha Naval — Java Swing
 
-Projeto desenvolvido como trabalho acadêmico da disciplina de **Programação Orientada a Objetos (POO)**, ministrada pelo professor **Leonardo**.
+Trabalho da disciplina **Programação Orientada a Objetos I** (BSI, 4º período), com o professor **Leonardo Silva**.
 
-O objetivo do trabalho é desenvolver uma versão do jogo Batalha Naval utilizando a linguagem Java, aplicando na prática os conceitos estudados durante a disciplina, como classes, objetos, atributos, métodos, encapsulamento e herança.
+É o jogo Batalha Naval com interface gráfica em **Java Swing**. Ele foi construído a partir do [projeto inicial do professor](https://github.com/leonardo-silva/java-battleship).
 
-O jogo conta com uma interface gráfica desenvolvida com Java Swing e permite partidas contra o computador ou entre dois jogadores.
+## IDE utilizada
 
-## Sobre o jogo
-
-O Batalha Naval é um jogo de estratégia em que os participantes precisam localizar e acertar as embarcações posicionadas no tabuleiro adversário.
-
-As posições dos navios são distribuídas aleatoriamente no início de cada partida. O jogador realiza disparos escolhendo as coordenadas do tabuleiro, tentando acertar todas as partes da frota adversária.
-
-### Embarcações utilizadas
-
-A frota segue o modelo proposto no projeto de referência, com quatro tipos de embarcações:
-
-| Embarcação | Tamanho |
-|---|---:|
-| Porta-avião | 5 espaços |
-| Navio-tanque | 4 espaços |
-| Contratorpedeiro | 3 espaços |
-| Submarino | 2 espaços |
-
-### Modos de jogo
-
-- **Jogador contra Bot:** o jogador enfrenta o computador, que realiza disparos automaticamente.
-- **Dois jogadores:** duas pessoas jogam no mesmo computador, alternando suas jogadas.
-
-## Tecnologias utilizadas
-
-- Java
-- Java Swing para a interface gráfica
-- Programação Orientada a Objetos
+**Visual Studio Code** com a extensão **Extension Pack for Java** (Microsoft) e o **JDK 21** (Eclipse Temurin).
+Funciona com qualquer JDK a partir da versão 17.
 
 ## Como executar
 
-Para jogar, é necessário ter o **Java JDK** instalado no computador.
+### Pelo terminal
 
-### 1. Baixar o projeto
-
-1. Acesse o repositório no GitHub.
-2. Clique em **Code**.
-3. Selecione **Download ZIP**.
-4. Extraia os arquivos baixados.
-
-### 2. Verificar a instalação do Java
-
-Abra o terminal e execute:
+Na pasta raiz do projeto, compile:
 
 ```bash
-java -version
+javac -encoding UTF-8 -d bin src/batalhanaval/*.java src/batalhanaval/ui/*.java
 ```
 
-Também é necessário verificar se o compilador está instalado:
+Depois execute:
 
 ```bash
-javac -version
+java -cp bin batalhanaval.Main
 ```
 
-### 3. Executar o jogo
-
-Abra o terminal dentro da pasta do projeto e entre na pasta `Jogo`:
+Para escolher o **número máximo de jogadas**, passe o valor como argumento:
 
 ```bash
-cd Jogo
+java -cp bin batalhanaval.Main 15
 ```
 
-Compile os arquivos:
+Sem o argumento (ou com um valor inválido), o jogo usa **10 jogadas**.
 
-```bash
-javac *.java
-```
+### Pelo VS Code
 
-Depois, inicie o jogo:
+1. Abra a pasta do projeto no VS Code.
+2. Vá em **Run and Debug** (Ctrl+Shift+D).
+3. Escolha uma das opções:
+   - **Batalha Naval (10 jogadas)**: roda com o valor padrão.
+   - **Batalha Naval (escolher nº de jogadas)**: pergunta o número de jogadas antes de abrir.
+4. Aperte **F5**.
 
-```bash
-java Main
-```
+## Como jogar
 
-A interface gráfica será aberta e será possível escolher o modo de jogo.
+1. Ao abrir, escolha o modo: **contra o Bot** ou **dois jogadores** (no mesmo computador, um de cada vez).
+2. A tela mostra os tabuleiros dos dois jogadores. As posições começam **escondidas**.
+3. Na sua vez, clique numa posição do **tabuleiro do adversário** (o que diz "clique para atirar").
+   - **X vermelho**: acertou um navio.
+   - **•** (azul escuro): acertou a água.
+   - Uma posição já jogada não pode ser escolhida de novo.
+4. O jogo termina quando:
+   - alguém afunda **todos os navios** do adversário; ou
+   - os dois jogadores chegam ao **número máximo de jogadas**. Nesse caso vence quem **acertou mais** compartimentos, e com o mesmo número de acertos é empate.
+5. O botão **Novo jogo** começa outra partida.
 
-## Estrutura do projeto
+### Frota de cada jogador (posições sorteadas)
+
+| Navio | Tamanho |
+|---|---:|
+| Porta-aviões | 5 |
+| Navio-tanque | 4 |
+| Contratorpedeiro | 3 |
+| Submarino | 2 |
+
+## Organização do código
+
+A parte visual fica num pacote separado das regras do jogo:
 
 ```text
-Batalha-Naval-JAVA/
-│
-├── .vscode/
-│
-├── Jogo/
-│   ├── Bot.java
-│   ├── Compartimento.java
-│   ├── Contratorpedeiro.java
-│   ├── InterfaceGrafica.java
-│   ├── Jogador.java
-│   ├── Jogo.java
-│   ├── Main.java
-│   ├── Navio.java
-│   ├── NavioTanque.java
-│   ├── PortaAviao.java
-│   ├── Submarino.java
-│   └── Tabuleiro.java
-│
-├── .gitignore
-└── README.md
+src/
+└── batalhanaval/                 → modelos e regras de negócio
+    ├── Main.java                 → lê o nº de jogadas (args), distribui a frota e abre a tela
+    ├── Jogo.java                 → turnos, contagem de jogadas, pontuação e fim de jogo
+    ├── Jogador.java
+    ├── Tabuleiro.java            → navios + quais posições já foram atingidas
+    ├── Compartimento.java
+    ├── Navio.java                → classe mãe dos navios
+    ├── PortaAviao.java
+    ├── NavioTanque.java
+    ├── Contratorpedeiro.java
+    ├── Submarino.java
+    ├── Bot.java                  → adversário computador
+    └── ui/                       → telas (Java Swing)
+        └── InterfaceGrafica.java
 ```
+
+O `Tabuleiro` guarda numa matriz `boolean[][] atingida` quais posições já foram jogadas. A tela usa essa matriz para mostrar só o que foi atingido e manter o resto escondido.
+
+### Nomes dos componentes Swing
+
+Os componentes seguem os prefixos da planilha de mnemônicos:
+
+| Prefixo | Componente | Exemplo |
+|---|---|---|
+| `frm` | JFrame | `frmJogo` |
+| `pnl` | JPanel | `pnlTabuleiros` |
+| `lbl` | JLabel | `lblStatus` |
+| `btn` | JButton | `btnNovoJogo`, `btnCelulas1` |
 
 ## Integrantes
 
 - Luiz Eduardo
 - Luis Henrique
 - Herik Willian
-
-**Disciplina:** Programação Orientada a Objetos (POO)  
-**Professor:** Leonardo
-
----
-
-Trabalho acadêmico desenvolvido para colocar em prática os conceitos de Programação Orientada a Objetos por meio da construção de um jogo em Java.

@@ -1,21 +1,27 @@
 {
-    // Use IntelliSense to learn about possible attributes.
-    // Hover to view descriptions of existing attributes.
-    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
     "version": "0.2.0",
     "configurations": [
         {
             "type": "java",
-            "name": "Current File",
+            "name": "Batalha Naval (10 jogadas)",
             "request": "launch",
-            "mainClass": "${file}"
+            "mainClass": "batalhanaval.Main",
+            "args": ""
         },
         {
             "type": "java",
-            "name": "Main",
+            "name": "Batalha Naval (escolher nº de jogadas)",
             "request": "launch",
-            "mainClass": "Main",
-            "projectName": "Batalha-Naval---JAVA_38c8cdff"
+            "mainClass": "batalhanaval.Main",
+            "args": "${input:maxJogadas}"
+        }
+    ],
+    "inputs": [
+        {
+            "id": "maxJogadas",
+            "type": "promptString",
+            "description": "Número máximo de jogadas por jogador",
+            "default": "10"
         }
     ]
 }
