@@ -18,7 +18,7 @@ public class Jogador {
         this.nickname = nickname;
         this.score = 0;
         this.jogadas = 0;
-        this.tabuleiro = new Tabuleiro(Main.NLINHAS_TABULEIRO, Main.NCOLUNAS_TABULEIRO);
+        this.tabuleiro = new Tabuleiro(Main.NLINHAS_PADRAO_TABULEIRO, Main.NCOLUNAS_PADRAO_TABULEIRO);
     }
 
     public String getNickname() {

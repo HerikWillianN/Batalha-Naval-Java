@@ -26,8 +26,8 @@ public class Main {
     public static final int HORIZONTAL = 0;
     public static final int VERTICAL = 1;
 
-    public static final int NLINHAS_TABULEIRO = 10;
-    public static final int NCOLUNAS_TABULEIRO = 10;
+    public static final int NLINHAS_PADRAO_TABULEIRO = 10;
+    public static final int NCOLUNAS_PADRAO_TABULEIRO = 10;
 
     public static final int MAX_JOGADAS_PADRAO = 10;
 
@@ -78,9 +78,9 @@ public class Main {
             if (tentativas++ >= limite) {
                 throw new IllegalStateException("Não foi possível posicionar o navio.");
             }
-            int posicao = random.nextInt(NLINHAS_TABULEIRO * NCOLUNAS_TABULEIRO);
-            linha = posicao / NCOLUNAS_TABULEIRO;
-            coluna = posicao % NCOLUNAS_TABULEIRO;
+            int posicao = random.nextInt(NLINHAS_PADRAO_TABULEIRO * NCOLUNAS_PADRAO_TABULEIRO);
+            linha = posicao / NCOLUNAS_PADRAO_TABULEIRO;
+            coluna = posicao % NCOLUNAS_PADRAO_TABULEIRO;
             orientacao = random.nextInt(2);
         } while (!posicaoOkNavio(linha, coluna, orientacao, navio.getTamanho(), tabuleiro.getMatriz()));
 
@@ -88,20 +88,16 @@ public class Main {
         tabuleiro.adicionarNavio(navio.getTamanho());
     }
 
-    /* Grava os compartimentos do navio na matriz, a partir de (linha, coluna). */
+    /* Coloca os compartimentos do navio na matriz, a partir de (linha, coluna). */
     public static void incluiNavioTabuleiro(int linha, int coluna, int orientacao,
                                             Navio navio, Compartimento[][] matriz) {
         if (orientacao == HORIZONTAL) {
             for (int j = coluna; j < coluna + navio.getTamanho(); j++) {
-                Compartimento compartimento = new Compartimento(navio, j - coluna);
-                matriz[linha][j] = compartimento;
-                navio.setParte(j - coluna, compartimento);
+                matriz[linha][j] = navio.getParte(j - coluna);
             }
         } else {
             for (int i = linha; i < linha + navio.getTamanho(); i++) {
-                Compartimento compartimento = new Compartimento(navio, i - linha);
-                matriz[i][coluna] = compartimento;
-                navio.setParte(i - linha, compartimento);
+                matriz[i][coluna] = navio.getParte(i - linha);
             }
         }
     }
@@ -110,7 +106,7 @@ public class Main {
     public static boolean posicaoOkNavio(int linha, int coluna, int orientacao,
                                          int tamanhoNavio, Compartimento[][] matriz) {
         if (orientacao == HORIZONTAL) {
-            if (coluna + tamanhoNavio > NCOLUNAS_TABULEIRO) {
+            if (coluna + tamanhoNavio > NCOLUNAS_PADRAO_TABULEIRO) {
                 return false;  // passa da borda direita
             }
             for (int j = coluna; j < coluna + tamanhoNavio; j++) {
@@ -119,7 +115,7 @@ public class Main {
                 }
             }
         } else {
-            if (linha + tamanhoNavio > NLINHAS_TABULEIRO) {
+            if (linha + tamanhoNavio > NLINHAS_PADRAO_TABULEIRO) {
                 return false;  // passa da borda de baixo
             }
             for (int i = linha; i < linha + tamanhoNavio; i++) {

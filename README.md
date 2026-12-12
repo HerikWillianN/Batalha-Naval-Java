@@ -76,7 +76,7 @@ src/
     ├── Jogador.java
     ├── Tabuleiro.java            → navios + quais posições já foram atingidas
     ├── Compartimento.java
-    ├── Navio.java                → classe mãe dos navios
+    ├── Navio.java                → classe abstrata, mãe dos navios (cria os próprios compartimentos)
     ├── PortaAviao.java
     ├── NavioTanque.java
     ├── Contratorpedeiro.java

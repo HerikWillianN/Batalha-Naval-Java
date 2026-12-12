@@ -99,8 +99,8 @@ public class InterfaceGrafica {
         pnlPrincipal.add(pnlSuperior, BorderLayout.NORTH);
 
         // Centro: os dois tabuleiros lado a lado
-        btnCelulas1 = new JButton[Main.NLINHAS_TABULEIRO][Main.NCOLUNAS_TABULEIRO];
-        btnCelulas2 = new JButton[Main.NLINHAS_TABULEIRO][Main.NCOLUNAS_TABULEIRO];
+        btnCelulas1 = new JButton[Main.NLINHAS_PADRAO_TABULEIRO][Main.NCOLUNAS_PADRAO_TABULEIRO];
+        btnCelulas2 = new JButton[Main.NLINHAS_PADRAO_TABULEIRO][Main.NCOLUNAS_PADRAO_TABULEIRO];
         lblTabuleiro1 = criarLabel("", Font.BOLD, 15);
         lblTabuleiro2 = criarLabel("", Font.BOLD, 15);
 
@@ -131,8 +131,8 @@ public class InterfaceGrafica {
 
     /* Monta o painel de um tabuleiro: título, números das colunas, letras das linhas e as células. */
     private JPanel criarPainelTabuleiro(JLabel lblTabuleiro, JButton[][] btnCelulas, Jogador dono) {
-        int nLinhas = Main.NLINHAS_TABULEIRO;
-        int nColunas = Main.NCOLUNAS_TABULEIRO;
+        int nLinhas = Main.NLINHAS_PADRAO_TABULEIRO;
+        int nColunas = Main.NCOLUNAS_PADRAO_TABULEIRO;
 
         JPanel pnlGrade = new JPanel(new GridLayout(nLinhas + 1, nColunas + 1, 3, 3));
         pnlGrade.setOpaque(false);
